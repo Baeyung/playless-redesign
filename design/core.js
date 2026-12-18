@@ -57,10 +57,10 @@ const count = () => st.cart.reduce((t, l) => t + l.q, 0);
 const seed = () => { st.cart = [{ pid: 'valorant', i: 2, q: 1 }, { pid: 'robux', i: 8, q: 1 }, { pid: 'psplus', i: 0, q: 1 }]; };
 
 /* ============ the card ============ */
-/* Three zones, always in this order: what it is, where it works, when it arrives (the foil). */
-const face = (id, o = {}) => `<span class="face ${o.cls || ''}" style="${A.inkStyle(id)}">${A.pattern(id)}<span class="hole"></span>
-  ${o.top === '' ? '' : `<span class="f-top"><b>Playless</b><span>${esc(o.top)}</span></span>`}<span class="f-big"><span data-fit>${esc(o.big)}</span></span>
-  ${o.sub ? `<span class="f-sub">${esc(o.sub)}</span>` : ''}${o.foil ? `<span class="foil ${o.live ? 'live' : ''} ${o.here ? '' : 'wait'}">${o.foil}</span>` : ''}</span>`;
+/* Artwork on top, then three zones always in this order: what it is, where it works, when it arrives (the foil). */
+const face = (id, o = {}) => { const pic = A.picture(id, o.big); return `<span class="face ${pic ? 'has-pic' : ''} ${o.cls || ''}" style="${A.inkStyle(id)}">${A.pattern(id)}<span class="hole"></span>
+  ${o.top === '' ? '' : `<span class="f-top"><b>Playless</b><span>${esc(o.top)}</span></span>`}${pic}<span class="f-id">${pic.includes('mark') ? '' : A.logo(id)}<span class="f-big"><span data-fit>${esc(o.big)}</span></span></span>
+  ${o.sub ? `<span class="f-sub">${esc(o.sub)}</span>` : ''}${o.foil ? `<span class="foil ${o.live ? 'live' : ''} ${o.here ? '' : 'wait'}">${o.foil}</span>` : ''}</span>`; };
 const art = (id, o) => `<span class="art" aria-hidden="true">${face(id, o)}</span>`;
 const eta = e => `<span class="eta ${e === ETA.stock ? 'here' : ''}">${e.short}</span>`;
 const crumbs = (label, href) => `<a class="back" href="${href}">${ic('back')}<span>${label}</span></a>`;
@@ -87,7 +87,7 @@ function solve(pid, region, want) {
   return { main, few: few.codes < main.codes ? few : null };
 }
 const PRE = { valorant: [1275, 1775, 2175, 2475, 4350, 5350], robux: [400, 800, 1700] };
-const mixRow = (r, pid, title) => `<div class="mix"><div class="mix-h"><b>${title}</b><span>${r.codes} code${r.codes > 1 ? 's' : ''}</span></div><div class="mix-c">${r.mix.map(m => `<span class="chipcard" style="${A.inkStyle(pid)}">${A.pattern(pid)}<b>${num(m.p.n)}</b>${m.q > 1 ? `<i>× ${m.q}</i>` : ''}</span>`).join('')}</div>
+const mixRow = (r, pid, title) => `<div class="mix"><div class="mix-h"><b>${title}</b><span>${r.codes} code${r.codes > 1 ? 's' : ''}</span></div><div class="mix-c">${r.mix.map(m => `<span class="chipcard" style="${A.inkStyle(pid)}">${A.pattern(pid)}${A.logo(pid)}<b>${num(m.p.n)}</b>${m.q > 1 ? `<i>× ${m.q}</i>` : ''}</span>`).join('')}</div>
   <div class="mix-f"><span class="price">${rs(r.cost)}</span>${btn('Add to cart', `data-addmix="${r.mix.map(m => m.p.i + 'x' + m.q).join(',')}" data-pid="${pid}"`, 'sm')}</div></div>`;
 function calcOut(pid) {
   const c = st.calc[pid], u = S[pid].unit, want = (+c.need || 0) - (+c.have || 0);

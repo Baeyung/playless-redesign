@@ -8,7 +8,8 @@ Based on [the business requirements](../docs/playless-brd.md). Open `index.html`
 | `app.html`, `app.css` | The clickable prototype. Phone layout below 900 px, web layout above |
 | `catalogue.js` | Packs, prices and accounts, copied from playless.pk on 19 December 2026 |
 | `shop.js` | Product wording, region help and delivery times |
-| `art.js` | Every picture: card patterns, skin drawings, sample QR code |
+| `art.js` | Card patterns, brand logos, which artwork goes on which card, skin drawings, sample QR code |
+| `brand/art/` | Game artwork, cropped and compressed from the images on the current playless.pk |
 | `core.js`, `pages.js`, `checkout.js`, `app.js` | Shared parts, shop pages, checkout and orders, navigation and events |
 
 Plain HTML, CSS and JavaScript, because this is a mockup to review and hand over. The live store should be server-rendered with real page addresses, which the BRD needs for search engines and old links.
@@ -29,7 +30,7 @@ The card also does the work the BRD asks for. Its core principle is that a custo
 
 | Question | Place on the card |
 |---|---|
-| What am I buying? | The large number or name |
+| What am I buying? | The game artwork, then the brand logo beside the large number or name |
 | Will it work on my account? | The region line below it |
 | When do I get it? | The foil strip. Silver means in stock now, plain white shows a time |
 
@@ -48,7 +49,7 @@ Two other directions were dropped. A games-shop shelf of disc cases reminds peop
 | Playless coral, from the current logo | `#F2464F` |
 | Yellow, for the calculator and highlights | `#FFC629` |
 
-Each product has its own ink pair and printed pattern, set in `art.js`. Foil silver is reserved for delivery, progress and the L in the logo.
+Each product has its own ink pair and printed pattern, set in `art.js`, framing its game artwork and brand logo. Foil silver is reserved for delivery, progress and the L in the logo.
 
 **Type:** Anybody for headlines and numbers. Its adjustable width lets every number stretch or squeeze to fill its card. Instrument Sans for reading, IBM Plex Mono for codes and account numbers. All three are open-licensed and stored in `fonts/`.
 
@@ -111,9 +112,11 @@ All 18 key screens in the BRD are covered, on phone and web.
 7. **Middleman commission.** Still not stated, because the rate is unknown.
 8. **The sample quote** for Forza Horizon 6 is invented.
 
-No game logos or key art are used, so artwork permission does not block this design. Official art can replace a card pattern later if the store gets permission.
+9. **Game logos and artwork.** Taken from the current site and owned by their publishers. The BRD asks for permission to be checked, and that now applies to this design. Most originals are only 640 px wide, so larger files are needed for sharp brand pages. The Middleman and "Another game" cards have no artwork, and Red Dead Redemption 2 falls back to the Xbox logo.
 
 ## Checks
+
+The results below are from before the logos and artwork were added.
 
 Checked in Chromium on 19 December 2026, on a local copy:
 

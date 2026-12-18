@@ -1,4 +1,5 @@
-/* Playless card art. Every picture in the prototype is drawn here: no game logos, no key art.
+/* Playless card art: printed patterns, brand logos, game artwork (files in brand/art) and skin drawings.
+   Logos and artwork come from the current playless.pk. They belong to their publishers: see DESIGN.md, "Placeholders".
    PATTERN[name]() returns SVG lines for a 200 x 250 card face, drawn in the card's second ink (--c2). */
 (() => {
 'use strict';
@@ -29,10 +30,7 @@ const PATTERN = {
   // Middleman: two parties and the overlap
   overlap: () => range(9, i => `<circle cx="66" cy="92" r="${74 - i * 8}" fill="none" stroke="var(--c2)" stroke-width="1.8"/><circle cx="134" cy="92" r="${74 - i * 8}" fill="none" stroke="var(--c2)" stroke-width="1.8"/>`).join(''),
   // Any game: dots
-  dots: () => range(15, y => range(11, x => `<circle cx="${6 + x * 19}" cy="${6 + y * 18}" r="${r1(1.2 + 4.6 * Math.abs(Math.sin(x * .5 + y * .34)))}" fill="var(--c2)"/>`).join('')).join(''),
-  // GTA VI: sun going down in printed bands
-  sunset: () => `<rect width="200" height="250" fill="var(--c1)"/><rect y="118" width="200" height="132" fill="var(--c4)"/><circle cx="128" cy="112" r="66" fill="var(--c2)"/>${range(7, i => `<rect y="${112 + i * 10}" width="200" height="${2 + i * 1.1}" fill="var(--c4)"/>`).join('')}${line(range(13, i => `M0 ${124 + i * i * .85} H200`).join(''), .8, .55)}
-    <g fill="var(--c5)"><path d="M37 250 C40 190 34 140 44 84 L49 85 C42 140 48 192 48 250Z"/>${[[-150, 46], [-178, 50], [155, 44], [-118, 42], [-82, 40], [-45, 46], [-14, 48], [16, 40]].map(([a, l]) => `<path transform="translate(46 84) rotate(${a})" d="M0 0 C${l * .3} -13 ${l * .75} -12 ${l} 7 C${l * .7} -3 ${l * .35} 0 0 3Z"/>`).join('')}</g>`
+  dots: () => range(15, y => range(11, x => `<circle cx="${6 + x * 19}" cy="${6 + y * 18}" r="${r1(1.2 + 4.6 * Math.abs(Math.sin(x * .5 + y * .34)))}" fill="var(--c2)"/>`).join('')).join('')
 };
 
 /* ink sets: c1 ground, c2 pattern, t text */
@@ -48,9 +46,24 @@ const INK = {
   'steam-wallet': { c1: '#123B54', c2: '#2F6C90', t: '#DDF3FF', p: 'steam' },
   middleman: { c1: '#E3D4FF', c2: '#B798F2', t: '#2A1258', p: 'overlap' },
   request: { c1: '#FFFFFF', c2: '#C4D6CE', t: '#10211F', p: 'dots' },
-  'gta-6': { c1: '#FF6FA8', c2: '#FFD23F', c4: '#7A2BBF', c5: '#26083F', t: '#FFFFFF', p: 'sunset' }
+  'gta-6': { c1: '#7A2BBF', c2: '#9547D6', t: '#FFFFFF', p: 'steam' }
 };
-const inkStyle = id => { const k = INK[id] || INK.request; return `--c1:${k.c1};--c2:${k.c2};--ct:${k.t}${k.c4 ? `;--c4:${k.c4};--c5:${k.c5}` : ''}`; };
+const inkStyle = id => { const k = INK[id] || INK.request; return `--c1:${k.c1};--c2:${k.c2};--ct:${k.t}`; };
+
+/* Brand logos, 24 x 24, printed in the card's text ink */
+const LOGO = {
+  valorant: 'M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z',
+  playstation: 'M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z',
+  xbox: 'M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046v-.002zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545v.006z',
+  roblox: 'M5.164 0 .16 18.928 18.836 24 23.84 5.072Zm8.747 15.354-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.29z',
+  steam: 'M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z'
+};
+const LOGO_OF = { valorant: 'valorant', 'valorant-accounts': 'valorant', psplus: 'playstation', 'psn-wallet': 'playstation', robux: 'roblox', 'xbox-gamepass': 'xbox', 'xbox-games': 'xbox', 'steam-wallet': 'steam' };
+const logo = id => id === 'exitlag' ? '<img class="lg" src="brand/art/exitlag-mark.png" alt="">' : LOGO_OF[id] ? `<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${LOGO[LOGO_OF[id]]}"/></svg>` : '';
+/* Which artwork goes in a card's window. A pack for one game shows that game. No file: the logo fills the window. */
+const PIC = new Set(['valorant', 'valorant-accounts', 'psplus', 'robux', 'xbox-gamepass', 'exitlag', 'steam-wallet', 'gta-6']);
+const picOf = (id, big) => big === 'MW4' ? 'mw4' : id === 'valorant' && /^(7250|Prime)$/.test(big) ? 'prime' : id === 'xbox-games' && big !== 'RDR2' ? 'mw4' : PIC.has(id) ? id : '';
+const picture = (id, big) => { const p = picOf(id, big); return p ? `<span class="pic" style="background-image:url(brand/art/${p}.webp)"></span>` : LOGO_OF[id] ? `<span class="pic mark">${logo(id)}</span>` : ''; };
 
 /* one hidden sprite, every card just <use>s it */
 const sprite = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(PATTERN).map(([k, f]) => `<symbol id="pt-${k}" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice">${f()}</symbol>`).join('')}</svg>`;
@@ -95,5 +108,5 @@ function sampleQR() {
   const E = (x, y) => `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z"/>`;
   return `<svg viewBox="-2 -2 33 33" role="img" aria-label="Sample QR code" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="${c}"/>${E(0, 0)}${E(N - 7, 0)}${E(0, N - 7)}<text x="14.5" y="15.6" font-size="3" font-weight="800" text-anchor="middle" font-family="Anybody">SAMPLE</text></svg>`;
 }
-window.Art = { inkStyle, sprite, pattern, skinArt, sampleQR, INK };
+window.Art = { inkStyle, sprite, pattern, logo, picture, skinArt, sampleQR, INK };
 })();
