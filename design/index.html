@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playless redesign · Phone and web mockups</title>
+<meta name="description" content="The Playless redesign on a phone and on the web, side by side, with a jumper for every screen in the business requirements.">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: Anybody; src: url(fonts/anybody.woff2) format("woff2"); font-weight: 400 900; font-stretch: 50% 150%; }
+  @font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; }
+  :root { --ground: #C3D3CB; --ink: #10211F; --muted: #3D5650; --line: #93AAA0; --card: #F9FCFA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.5 "Instrument Sans", system-ui, sans-serif; }
+  header, .stage { max-width: 1680px; margin: 0 auto; padding: 34px 32px 10px; }
+  h1 { margin: 0 0 8px; font: 800 clamp(32px, 4vw, 54px)/1 Anybody, sans-serif; font-variation-settings: "wdth" 88; letter-spacing: -.035em; }
+  header > p { margin: 0 0 22px; max-width: 76ch; color: var(--muted); } a { color: inherit; text-underline-offset: .18em; }
+  .jump { display: grid; gap: 8px; } .grp { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; } .grp > span { font-weight: 700; font-size: 14px; } .grp > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 600 14px/1 "Instrument Sans", sans-serif; color: var(--ink); min-height: 34px; padding: 0 12px; border-radius: 7px; border: 0; background: rgba(249, 252, 250, .6); cursor: pointer; transition: transform .18s cubic-bezier(.2, .75, .2, 1), background .2s; }
+  button:hover { background: var(--card); transform: translateY(-2px); } button:active { transform: scale(.96); } button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .stage { display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 36px; align-items: start; padding: 22px 32px 64px; }
+  figure { margin: 0; display: grid; gap: 10px; } figcaption { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+  .phone { width: 410px; height: 864px; padding: 10px; border-radius: 56px; background: #0B1615; box-shadow: 0 40px 70px -30px rgba(16, 33, 31, .7); position: relative; }
+  .phone::before { content: ""; position: absolute; top: 21px; left: 50%; width: 104px; height: 28px; margin-left: -52px; border-radius: 99px; background: #0B1615; }
+  .screen { height: 844px; border-radius: 46px; overflow: hidden; background: #DCE8E2; padding-top: 48px; } .phone iframe { width: 390px; height: 796px; border: 0; display: block; }
+  .browser { border-radius: 14px; overflow: hidden; background: #0B1615; box-shadow: 0 40px 70px -30px rgba(16, 33, 31, .7); } .chrome { height: 40px; display: flex; align-items: center; padding: 0 14px; gap: 8px; } .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #3B4D49; } .chrome span { margin-left: 12px; width: 380px; max-width: 70%; padding: 0 12px; border-radius: 7px; background: #1E302D; color: #B8CBC3; font-size: 13px; line-height: 25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .view { position: relative; overflow: hidden; } .view iframe { position: absolute; inset: 0 auto auto 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  @media (max-width: 1080px) { .stage { grid-template-columns: minmax(0, 1fr); justify-items: center; } .stage > figure:last-child { width: 100%; } }
+  @media (max-width: 480px) { header { padding: 24px 16px 8px; } .grp { grid-template-columns: 1fr; gap: 4px; } .stage { padding: 16px 0 40px; } .phone { zoom: .87; } .stage > figure:last-child { padding: 0 16px; } }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Playless, redesigned</h1>
+  <p>One working prototype in both frames. Click through it like a customer, or jump to any screen. Prices and packs come from playless.pk on 19 December 2026. Codes, logins, bank details and delivery times are samples. The reasoning is in <a href="DESIGN.md">DESIGN.md</a>.</p>
+  <nav class="jump" aria-label="Screens"></nav>
+</header>
+<main class="stage">
+  <figure><figcaption><span>Phone, 390 px</span><a id="o1" href="app.html" target="_blank" rel="noopener">Open full size</a></figcaption><div class="phone"><div class="screen"><iframe id="f-phone" title="Phone mockup" src="app.html#/home"></iframe></div></div></figure>
+  <figure><figcaption><span>Web, 1440 px</span><a id="o2" href="app.html" target="_blank" rel="noopener">Open full size</a></figcaption><div class="browser"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span id="url">playless.pk</span></div><div class="view" id="vp"><iframe id="f-web" title="Web mockup" src="app.html#/home"></iframe></div></div></figure>
+</main>
+<script>
+  const G = {
+    Shop: [['home', 'Home'], ['shop/top-ups', 'Category'], ['brand/valorant', 'Brand'], ['p/valorant', 'Product: region'], ['p/psplus', 'Product: new or own account'], ['p/valorant?r=turkey&k=2', 'Product: pack chosen'], ['p/xbox-gamepass?o=new-account', 'Product: many packs'], ['p/valorant?r=turkey&calc=1', 'Calculator'], ['p/gta-6?r=xbox', 'GTA VI'], ['search?q=1700', 'Search'], ['search?q=Forza', 'No results']],
+    Accounts: [['accounts', 'Account list'], ['account/S-19', 'Account detail'], ['middleman', 'Middleman']],
+    Checkout: [['cart?demo=1', 'Cart'], ['checkout/payer?demo=1', 'You pay from'], ['checkout/contact?demo=1', 'We send to'], ['checkout/login?demo=1', 'Account login'], ['checkout/confirm?demo=1', 'Confirm']],
+    Order: [['order/pay?demo=1', 'Payment'], ['order/checking?demo=1', 'Checking'], ['order/processing?demo=1', 'Processing'], ['order/manual?demo=1', 'Checked by hand'], ['order/wrong?demo=1', 'Wrong amount'], ['order/notfound?demo=1', 'Not found'], ['order/delivered?demo=1', 'Delivered'], ['cancelled', 'Cancelled'], ['orders', 'My orders'], ['orders/all', 'Order history']],
+    Requests: [['request', 'Ask for a price'], ['quote', 'Quote']],
+    Help: [['help', 'Help and FAQ'], ['about', 'About'], ['legal/terms', 'Terms'], ['legal/privacy', 'Privacy'], ['legal/refunds', 'Refunds']],
+    States: [['loading', 'Loading'], ['cart', 'Empty cart'], ['offline', 'Offline'], ['gone', 'Not found']]
+  };
+  const jump = document.querySelector('.jump'), frames = ['f-phone', 'f-web'].map(id => document.getElementById(id));
+  for (const [g, list] of Object.entries(G)) { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<span>${g}</span><div></div>`; list.forEach(([r, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.r = r; b.setAttribute('aria-pressed', r === 'home'); b.onclick = () => go(r); d.lastChild.append(b); }); jump.append(d); }
+  let n = 0;
+  function go(r) {
+    n++; document.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === r));
+    frames.forEach(f => { f.src = `app.html?s=${n}#/${r}`; }); ['o1', 'o2'].forEach(id => document.getElementById(id).href = `app.html#/${r}`);
+    document.getElementById('url').textContent = 'playless.pk/' + (r === 'home' ? '' : r.split('?')[0]);
+  }
+  const vp = document.getElementById('vp');
+  new ResizeObserver(() => { const s = vp.clientWidth / 1440; frames[1].style.transform = `scale(${s})`; vp.style.height = `${900 * s}px`; }).observe(vp);
+</script>
+</body>
+</html>
